@@ -1,0 +1,97 @@
+:root {
+	--bg-start: #1f2a3d; /* mais claro que antes para visual mais suave */
+	--bg-end: #334155;   /* slate 600 */
+	--card: rgba(22, 32, 52, 0.72); /* vidro mais translúcido e claro */
+	--text: #eef2f7;     /* texto um pouco mais claro */
+	--muted: #a5b4c7;    /* texto secundário mais suave */
+	--primary: #bae6fd;  /* azul pastel claro */
+	--primary-strong: #a5f3fc; /* ciano pastel */
+	--success: #86efac;  /* verde pastel */
+	--warning: #fde68a;  /* amarelo pastel */
+	--error: #fca5a5;    /* vermelho pastel */
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+	margin: 0;
+	font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+	color: var(--text);
+	background: radial-gradient(1200px 800px at 80% -10%, rgba(186, 230, 253, 0.18), transparent 60%),
+		linear-gradient(160deg, var(--bg-start), var(--bg-end));
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+}
+
+.container { width: 100%; max-width: 720px; padding: 24px; }
+
+.card {
+	background: linear-gradient(180deg, var(--card), rgba(26, 38, 60, 0.55));
+	backdrop-filter: blur(12px);
+	border: 1px solid rgba(255,255,255,0.06);
+	border-radius: 16px;
+	padding: 28px;
+	box-shadow: 0 14px 30px rgba(0,0,0,.18);
+}
+
+.header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+.logo { width: 44px; height: 44px; border-radius: 8px; background: linear-gradient(135deg, var(--primary), var(--primary-strong)); display: grid; place-items: center; font-weight: 800; color: #0a1220; box-shadow: inset 0 0 10px #ffffff22; }
+.title { font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 700; }
+.subtitle { color: var(--muted); margin-top: 0; font-size: clamp(.9rem, 2vw, 1rem); }
+
+.status { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(26, 38, 60, 0.6); border: 1px solid rgba(255,255,255,0.06); margin: 16px 0 20px; font-size: .95rem; }
+.status .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--warning); box-shadow: 0 0 8px color-mix(in srgb, var(--warning) 60%, transparent); }
+.status.ok .dot { background: var(--success); box-shadow: 0 0 8px color-mix(in srgb, var(--success) 60%, transparent); }
+.status.error .dot { background: var(--error); box-shadow: 0 0 8px color-mix(in srgb, var(--error) 60%, transparent); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.button { appearance: none; border: 0; border-radius: 12px; padding: 14px 18px; font-weight: 700; cursor: pointer; transition: transform .08s ease, box-shadow .2s ease, background .2s ease; color: #0a1220; background: linear-gradient(135deg, var(--primary), var(--primary-strong)); box-shadow: 0 8px 18px rgba(186,230,253,.30); }
+.button:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(186,230,253,.35); }
+.button:active { transform: translateY(0); box-shadow: 0 6px 14px rgba(186,230,253,.25); }
+.button.secondary { background: rgba(26, 38, 60, 0.6); color: var(--text); border: 1px solid rgba(255,255,255,0.06); box-shadow: none; }
+.button.secondary:hover { background: rgba(30, 44, 68, 0.72); }
+
+.help { margin-top: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.footer { margin-top: 18px; color: #6b7280; font-size: .8rem; text-align: center; }
+code { color: #bae6fd; }
+
+/* Responsividade */
+@media (max-width: 640px) {
+	.container { padding: 16px; }
+	.card { padding: 20px; border-radius: 14px; }
+	.header { gap: 12px; }
+	.logo { width: 40px; height: 40px; border-radius: 8px; }
+	.actions { gap: 10px; }
+	.button { width: 100%; padding: 12px 16px; border-radius: 10px; }
+	.status { font-size: .9rem; }
+}
+
+@media (min-width: 1024px) {
+	.container { max-width: 760px; }
+	.card { padding: 32px; }
+}
+
+/* Acessibilidade: reduzir animações se o usuário preferir */
+@media (prefers-reduced-motion: reduce) {
+	.button { transition: none; }
+	.button:hover, .button:active { transform: none; box-shadow: none; }
+}
+
+/* Tema claro opcional baseado na preferência do sistema */
+@media (prefers-color-scheme: light) {
+	:root {
+		--bg-start: #f3f6fb;
+		--bg-end: #e8eef7;
+		--card: rgba(255, 255, 255, 0.75);
+		--text: #0f172a;
+		--muted: #475569;
+		--primary: #93c5fd;
+		--primary-strong: #bae6fd;
+		--success: #86efac;
+		--warning: #fde68a;
+		--error: #fca5a5;
+	}
+	.card { border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 8px 22px rgba(15,23,42,.08); }
+	.status { background: rgba(255,255,255,0.7); border: 1px solid rgba(0,0,0,0.06); }
+}

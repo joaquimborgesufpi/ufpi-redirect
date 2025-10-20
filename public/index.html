@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Conectar UFPI</title>
+	<meta name="description" content="Página de acesso a Internet da UFPI com redirecionamento seguro para o portal de autenticação.">
+	<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+	<div class="container">
+		<div class="card">
+			<div class="header">
+				<div class="logo" aria-hidden="true">UF</div>
+				<div>
+					<div class="title">Conectar-se a Internet UFPI</div>
+					<p class="subtitle">Redirecionando para o portal de autenticação seguro…</p>
+				</div>
+			</div>
+
+			<div id="status" class="status" role="status" aria-live="polite">
+				<div class="dot"></div>
+				<span>
+					Abrindo o portal em <strong id="countdown">3</strong>s.
+				</span>
+			</div>
+
+			<div class="actions">
+				<button id="go" class="button">Acessar agora</button>
+				<button id="copy" class="button secondary">Copiar link</button>
+				<a id="rawLink" class="button secondary" href="#" target="_blank" rel="noopener">Abrir em nova aba</a>
+			</div>
+
+			<div class="help">
+				Se o redirecionamento automático falhar, clique em <strong>Acessar agora</strong> ou use <strong>Abrir em nova aba</strong>.<br>
+				Você também pode colar o link diretamente no navegador: <code id="urlCode"></code>
+			</div>
+
+			<div class="footer">
+				Esta página não coleta dados pessoais.
+			</div>
+		</div>
+	</div>
+
+	<script src="assets/js/app.js"></script>
+</body>
+</html>
