@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Cartaz A4 Oficial — Acesso Wi-Fi UFPI CAFS</title>
+	<style>
+		* { box-sizing: border-box; }
+		@page { size: A4 portrait; margin: 0; }
+		body {
+			margin: 0;
+			font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+			background: #e2e8f0;
+			color: #0f172a;
+		}
+		.toolbar {
+			background: #0f172a;
+			color: #ffffff;
+			padding: 12px 22px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+		.toolbar h1 { margin: 0; font-size: 1rem; font-weight: 800; }
+		.btn-print {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			background: #0284c7;
+			color: #fff;
+			border: none;
+			border-radius: 8px;
+			padding: 10px 18px;
+			font-size: 0.9rem;
+			font-weight: 800;
+			cursor: pointer;
+			text-decoration: none;
+		}
+		.btn-print.teal { background: #0f766e; }
+		.page-container {
+			display: flex;
+			justify-content: center;
+			padding: 20px 12px 36px;
+		}
+		.sheet {
+			width: 210mm;
+			min-height: 297mm;
+			background: #ffffff;
+			box-shadow: 0 12px 36px rgba(15, 23, 42, 0.16);
+			padding: 13mm 14mm;
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+		}
+		.sheet::before {
+			content: "";
+			position: absolute;
+			inset: 7mm;
+			border: 2.5px solid #004b87;
+			border-radius: 12px;
+			pointer-events: none;
+		}
+		.header {
+			text-align: center;
+			border-bottom: 2px solid #cbd5e1;
+			padding-bottom: 10px;
+		}
+		.header-brand {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 14px;
+			margin-bottom: 8px;
+		}
+		.header-brand img { width: 54px; height: auto; }
+		.header-title-box { text-align: left; }
+		.header-title-box h2 { margin: 0; font-size: 1.35rem; font-weight: 900; color: #004b87; text-transform: uppercase; }
+		.header-title-box h3 { margin: 2px 0 0; font-size: 0.96rem; font-weight: 700; color: #334155; }
+		.badge-wifi-title {
+			display: inline-block;
+			background: #004b87;
+			color: #ffffff;
+			padding: 6px 26px;
+			border-radius: 999px;
+			font-size: 0.95rem;
+			font-weight: 900;
+			letter-spacing: 1px;
+			text-transform: uppercase;
+		}
+		.content-body {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			gap: 14px;
+			padding: 10px 0;
+		}
+		.qr-dual {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 14px;
+		}
+		.qr-hero-card {
+			background: #f8fafc;
+			border: 2.5px solid #004b87;
+			border-radius: 16px;
+			padding: 14px 12px;
+			text-align: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: space-between;
+		}
+		.qr-hero-card.direct {
+			border-color: #0f766e;
+			background: #f0fdfa;
+		}
+		.qr-tag {
+			display: inline-block;
+			font-size: 0.72rem;
+			font-weight: 900;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+			padding: 3px 10px;
+			border-radius: 999px;
+			background: #dbeafe;
+			color: #004b87;
+			margin-bottom: 5px;
+		}
+		.qr-hero-card.direct .qr-tag {
+			background: #ccfbf1;
+			color: #0f766e;
+		}
+		.qr-hero-card h4 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 900; color: #004b87; }
+		.qr-hero-card.direct h4 { color: #0f766e; }
+		.qr-hero-card p { margin: 0 0 8px; font-size: 0.78rem; color: #475569; line-height: 1.35; }
+		.qr-image-wrapper {
+			background: #ffffff;
+			padding: 8px;
+			border-radius: 12px;
+			border: 1.5px solid #cbd5e1;
+			margin: 4px 0 8px;
+		}
+		.qr-image-wrapper img { width: 175px; height: 175px; display: block; }
+		.link-pill {
+			display: inline-block;
+			background: #004b87;
+			color: #ffffff;
+			font-weight: 900;
+			font-size: 0.82rem;
+			padding: 5px 12px;
+			border-radius: 999px;
+			word-break: break-all;
+		}
+		.qr-hero-card.direct .link-pill { background: #0f766e; font-size: 0.74rem; }
+		.steps-row {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 10px;
+		}
+		.step-box {
+			background: #ffffff;
+			border: 1.5px solid #e2e8f0;
+			border-radius: 12px;
+			padding: 12px 10px;
+			text-align: center;
+		}
+		.step-badge {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 30px;
+			height: 30px;
+			border-radius: 15px;
+			background: #004b87;
+			color: #ffffff;
+			font-size: 0.95rem;
+			font-weight: 900;
+			margin-bottom: 5px;
+		}
+		.step-box h5 { margin: 0 0 4px; font-size: 0.88rem; font-weight: 800; color: #0f172a; }
+		.step-box p { margin: 0; font-size: 0.75rem; color: #475569; line-height: 1.32; }
+		.info-banner {
+			background: #eff6ff;
+			border-left: 5px solid #004b87;
+			border-radius: 8px;
+			padding: 10px 14px;
+			text-align: left;
+		}
+		.info-banner h6 { margin: 0 0 3px; font-size: 0.82rem; font-weight: 800; color: #004b87; }
+		.info-banner p { margin: 0; font-size: 0.75rem; color: #334155; line-height: 1.38; }
+		.footer {
+			border-top: 1.5px solid #cbd5e1;
+			padding-top: 7px;
+			text-align: center;
+			font-size: 0.74rem;
+			color: #64748b;
+			line-height: 1.35;
+		}
+		@media print {
+			body { background: none; }
+			.toolbar { display: none !important; }
+			.page-container { padding: 0 !important; }
+			.sheet { box-shadow: none !important; width: 100% !important; min-height: 100vh !important; padding: 9mm 11mm !important; }
+			.sheet::before { inset: 4mm !important; }
+		}
+	</style>
+</head>
+<body>
+	<div class="toolbar">
+		<div>
+			<h1>UFPI · Cartaz Oficial de Acesso Wi-Fi (Formato A4)</h1>
+			<span style="font-size: 0.8rem; opacity: 0.85;">Pronto para impressão em alta resolução ou salvar em PDF</span>
+		</div>
+		<div style="display:flex; gap:10px;">
+			<a class="btn-print teal" href="cartaz_login_direto_ufpi.html">Cartaz Só Login Direto</a>
+			<button class="btn-print" onclick="window.print()">Imprimir Cartaz / Salvar PDF</button>
+		</div>
+	</div>
+
+	<div class="page-container">
+		<div class="sheet">
+			<div class="header">
+				<div class="header-brand">
+					<img src="assets/images/brasao_ufpi.png" alt="Brasão da UFPI">
+					<div class="header-title-box">
+						<h2>Universidade Federal do Piauí</h2>
+						<h3>Campus Amílcar Ferreira Sobral · CAFS / Floriano</h3>
+					</div>
+				</div>
+				<div class="badge-wifi-title">Internet Wi-Fi Institucional</div>
+			</div>
+
+			<div class="content-body">
+				<div class="qr-dual">
+					<div class="qr-hero-card">
+						<div>
+							<span class="qr-tag">Opção 1 · Portal Principal</span>
+							<h4>Portal ConectaCAFS</h4>
+							<p>Aponte a câmera para abrir o portal com redirecionamento automático e instruções:</p>
+						</div>
+						<div class="qr-image-wrapper">
+							<img src="assets/images/qrcode_conectacafs_ufpicafs.png" alt="QR Code conectacafs.ufpicafs.ufpi.br">
+						</div>
+						<div class="link-pill">conectacafs.ufpicafs.ufpi.br</div>
+					</div>
+
+					<div class="qr-hero-card direct">
+						<div>
+							<span class="qr-tag">Opção 2 · Acesso Direto</span>
+							<h4>Tela Direta de Login</h4>
+							<p>Aponte a câmera para abrir diretamente a página de autenticação da rede institucional:</p>
+						</div>
+						<div class="qr-image-wrapper">
+							<img src="assets/images/qrcode_login_direto_ufpi.png" alt="QR Code Acesso Direto Login UFPI">
+						</div>
+						<div class="link-pill">login.ufpicafs.ufpi.br:6082</div>
+					</div>
+				</div>
+
+				<div class="steps-row">
+					<div class="step-box">
+						<div class="step-badge">1</div>
+						<h5>Conecte ao Wi-Fi</h5>
+						<p>Selecione a rede <strong>CONECTA-UFPI</strong>, <strong>eduroam</strong> ou <strong>UFPI-VISITANTE</strong> no seu aparelho.</p>
+					</div>
+					<div class="step-box">
+						<div class="step-badge">2</div>
+						<h5>Escaneie um QR Code</h5>
+						<p>Use a <strong>Opção 1</strong> para o portal completo ou a <strong>Opção 2</strong> para abrir diretamente a tela de login.</p>
+					</div>
+					<div class="step-box">
+						<div class="step-badge">3</div>
+						<h5>Faça o Login</h5>
+						<p>Insira seu <strong>Usuário</strong> e <strong>Senha</strong> do <strong>SIGAA / UFPI</strong> e navegue com segurança!</p>
+					</div>
+				</div>
+
+				<div class="info-banner">
+					<h6>ℹ️ Dúvidas ou Dificuldade de Acesso?</h6>
+					<p>O QR Code da <strong>Opção 2 (Acesso Direto)</strong> leva diretamente ao endereço de autenticação <code>https://login.ufpicafs.ufpi.br:6082/php/uid.php?vsys=1&amp;rule=0&amp;url=http://conecta.ufpi.br%2f</code>. Caso precise de suporte, procure a equipe da <strong>STI - CAFS</strong>.</p>
+				</div>
+			</div>
+
+			<div class="footer">
+				Universidade Federal do Piauí · Campus Amílcar Ferreira Sobral (CAFS)<br>
+				BR-343, KM 3,5, Bairro Meladão, Floriano - PI · STI / Infraestrutura de Redes
+			</div>
+		</div>
+	</div>
+</body>
+</html>

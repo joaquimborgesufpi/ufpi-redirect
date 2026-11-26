@@ -1,0 +1,42 @@
+# Secrets & Environment (NEVER commit)
+.env
+.env.*
+!.env.example
+*.env.bak*
+signing.env
+*.keystore
+*.jks
+*.key
+*.pem
+*.p12
+secrets/
+ssl/*.key
+nginx/ssl/*.key
+
+# Runtime DBs, Logs & Archives
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.tar.gz
+*.zip
+*.log
+*.jsonl
+data/
+logs/
+live-report.json
+
+# Build & Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+android/build/
+android/app/build/
+android/.gradle/
+android/.cxx/
+.expo/

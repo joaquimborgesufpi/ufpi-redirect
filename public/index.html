@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Conectar UFPI - CAFS</title>
+	<meta name="description" content="Página de acesso à Internet da UFPI com redirecionamento seguro para o portal de autenticação e QR Codes de acesso rápido.">
+	<link rel="stylesheet" href="assets/css/styles.css">
+	<style>
+		.qr-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+			gap: 16px;
+			margin: 24px 0 16px;
+		}
+		.qr-card {
+			background: rgba(255, 255, 255, 0.95);
+			border: 2px solid rgba(0, 75, 135, 0.2);
+			border-radius: 16px;
+			padding: 20px;
+			text-align: center;
+			box-shadow: 0 4px 16px rgba(0, 75, 135, 0.08);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: space-between;
+			transition: transform 0.15s ease, box-shadow 0.15s ease;
+		}
+		.qr-card.direct {
+			border-color: rgba(15, 118, 110, 0.35);
+		}
+		.qr-card:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 8px 24px rgba(0, 75, 135, 0.12);
+		}
+		.qr-card img {
+			width: 190px;
+			height: 190px;
+			border-radius: 10px;
+			border: 1.5px solid #cbd5e1;
+			padding: 6px;
+			background: #fff;
+			margin: 12px 0;
+		}
+		.qr-card h3 {
+			font-size: 1.05rem;
+			margin: 0 0 6px;
+			color: #004b87;
+			font-weight: 800;
+		}
+		.qr-card.direct h3 {
+			color: #0f766e;
+		}
+		.qr-card p {
+			font-size: 0.85rem;
+			color: #475569;
+			margin: 0 0 10px;
+			line-height: 1.4;
+		}
+		.qr-card .badge {
+			display: inline-block;
+			font-size: 0.74rem;
+			font-weight: 800;
+			text-transform: uppercase;
+			padding: 3px 10px;
+			border-radius: 999px;
+			background: #e0f2fe;
+			color: #004b87;
+			margin-bottom: 6px;
+		}
+		.qr-card.direct .badge {
+			background: #ccfbf1;
+			color: #0f766e;
+		}
+		.btn-sm {
+			display: inline-block;
+			padding: 8px 16px;
+			font-size: 0.85rem;
+			font-weight: 700;
+			border-radius: 8px;
+			text-decoration: none;
+			color: #ffffff;
+			background: #004b87;
+			border: none;
+			transition: background 0.15s ease;
+		}
+		.btn-sm:hover {
+			background: #0284c7;
+		}
+		.btn-sm.teal {
+			background: #0f766e;
+		}
+		.btn-sm.teal:hover {
+			background: #0d9488;
+		}
+		.poster-banner {
+			margin-top: 22px;
+			padding: 18px;
+			background: linear-gradient(135deg, rgba(0, 75, 135, 0.08), rgba(245, 158, 11, 0.12));
+			border: 2px dashed rgba(0, 75, 135, 0.35);
+			border-radius: 14px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: 14px;
+		}
+		.poster-banner-text h4 {
+			margin: 0 0 4px;
+			font-size: 1rem;
+			font-weight: 800;
+			color: #004b87;
+		}
+		.poster-banner-text p {
+			margin: 0;
+			font-size: 0.85rem;
+			color: #334155;
+		}
+		.poster-actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<div class="card">
+			<div class="header">
+				<div class="logo" aria-hidden="true">
+					<img src="assets/images/brasao_ufpi.png" alt="Brasão UFPI" width="36" height="36">
+				</div>
+				<div>
+					<div class="title">Conectar-se à Internet UFPI - CAFS</div>
+					<p class="subtitle">Campus Amílcar Ferreira Sobral · Floriano - PI</p>
+				</div>
+			</div>
+
+			<div id="status" class="status" role="status" aria-live="polite">
+				<div class="dot"></div>
+				<span>
+					Redirecionando para o portal em <strong id="countdown">5</strong>s.
+				</span>
+			</div>
+
+			<div class="actions">
+				<button id="go" class="button">Acessar portal agora</button>
+				<button id="copy" class="button secondary">Copiar link: conectacafs.ufpicafs.ufpi.br</button>
+				<a id="rawLink" class="button secondary" href="https://login.ufpicafs.ufpi.br:6082/php/uid.php?vsys=1&rule=0&url=http://conecta.ufpi.br%2f" target="_blank" rel="noopener">Abrir login direto</a>
+			</div>
+
+			<!-- SEÇÃO DE QR CODES PARA ACESSO MÓVEL -->
+			<div style="margin-top: 28px; border-top: 1px solid rgba(139, 111, 71, 0.15); padding-top: 20px;">
+				<h2 style="font-size: 1.15rem; margin: 0 0 6px; color: #004b87; font-weight: 800;">Acesso Rápido com a Câmera do Celular</h2>
+				<p style="font-size: 0.85rem; color: var(--muted); margin: 0 0 16px;">
+					Escolha o QR Code do portal principal ou o QR Code de <strong>Acesso Direto à Tela de Login</strong>:
+				</p>
+
+				<div class="qr-grid">
+					<!-- QR CODE 1: PORTAL PRINCIPAL -->
+					<div class="qr-card">
+						<div>
+							<span class="badge">1. Portal Oficial</span>
+							<h3>conectacafs.ufpicafs.ufpi.br</h3>
+							<p>Abre este portal que detecta seu dispositivo e redireciona automaticamente para a tela de autenticação institucional.</p>
+						</div>
+						<img src="assets/images/qrcode_conectacafs_ufpicafs.png" alt="QR Code conectacafs.ufpicafs.ufpi.br">
+						<a href="assets/images/qrcode_conectacafs_ufpicafs.png" download="qrcode_conectacafs_ufpicafs.png" class="btn-sm">Baixar QR Portal (PNG)</a>
+					</div>
+
+					<!-- QR CODE 2: ACESSO DIRETO À TELA DE LOGIN -->
+					<div class="qr-card direct">
+						<div>
+							<span class="badge">2. Acesso Direto · Login</span>
+							<h3>login.ufpicafs.ufpi.br:6082</h3>
+							<p>Abre <strong>diretamente</strong> a tela de autenticação da rede institucional, sem etapa intermediária.</p>
+						</div>
+						<img src="assets/images/qrcode_login_direto_ufpi.png" alt="QR Code Acesso Direto Login UFPI CAFS">
+						<a href="assets/images/qrcode_login_direto_ufpi.png" download="qrcode_login_direto_ufpi.png" class="btn-sm teal">Baixar QR Login Direto (PNG)</a>
+					</div>
+				</div>
+
+				<!-- BANNER DOS CARTAZES PARA IMPRESSÃO A4 -->
+				<div class="poster-banner">
+					<div class="poster-banner-text">
+						<h4>Cartazes Oficiais de Mural A4 (Prontos para Imprimir)</h4>
+						<p>Folhas A4 padronizadas com ambos os QR Codes ou somente o acesso direto à tela de login.</p>
+					</div>
+					<div class="poster-actions">
+						<a href="cartaz_wifi_ufpi.html" target="_blank" class="button" style="padding: 10px 16px; font-size: 0.86rem; text-decoration: none; background: #f59e0b; color: #0f172a; font-weight: 900;">
+							Cartaz A4 Completo (2 QRs)
+						</a>
+						<a href="cartaz_login_direto_ufpi.html" target="_blank" class="button" style="padding: 10px 16px; font-size: 0.86rem; text-decoration: none; background: #0f766e; color: #ffffff; font-weight: 800;">
+							Cartaz A4 Só Login Direto
+						</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="help">
+				Se o redirecionamento automático não abrir, clique em <strong>Acessar portal agora</strong>.<br>
+				URL de acesso direto à autenticação: <code id="urlCode" style="word-break: break-all;">https://login.ufpicafs.ufpi.br:6082/php/uid.php?vsys=1&amp;rule=0&amp;url=http://conecta.ufpi.br%2f</code>
+			</div>
+
+			<div class="footer">
+				Universidade Federal do Piauí · Campus Amílcar Ferreira Sobral (CAFS) · STI<br>
+				Esta página não armazena credenciais ou dados pessoais dos usuários.
+			</div>
+		</div>
+	</div>
+
+	<script src="assets/js/app.js"></script>
+</body>
+</html>

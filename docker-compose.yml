@@ -1,0 +1,30 @@
+services:
+  redirect:
+    image: ufpi/redirect:latest
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: ufpi-redirect
+    restart: unless-stopped
+    env_file:
+      - .env
+    expose:
+      - "80"
+    volumes:
+      - ./data:/app/data
+      - ./public:/app/public:ro
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - proxy
+      - internal
+      - ldap_net
+
+networks:
+  proxy:
+    external: true
+  internal:
+    external: true
+  ldap_net:
+    external: true
+    name: ldap_ldap_net

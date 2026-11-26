@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Cartaz A4 — Acesso Direto à Tela de Login Wi-Fi UFPI CAFS</title>
+	<style>
+		* { box-sizing: border-box; }
+		@page { size: A4 portrait; margin: 0; }
+		body {
+			margin: 0;
+			font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+			background: #e2e8f0;
+			color: #0f172a;
+		}
+		.toolbar {
+			background: #0f172a;
+			color: #ffffff;
+			padding: 12px 22px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+		.toolbar h1 { margin: 0; font-size: 1rem; font-weight: 800; }
+		.btn-print {
+			background: #0f766e;
+			color: #fff;
+			border: none;
+			border-radius: 8px;
+			padding: 10px 18px;
+			font-size: 0.9rem;
+			font-weight: 800;
+			cursor: pointer;
+			text-decoration: none;
+		}
+		.page-container { display: flex; justify-content: center; padding: 20px 12px 36px; }
+		.sheet {
+			width: 210mm;
+			min-height: 297mm;
+			background: #ffffff;
+			box-shadow: 0 12px 36px rgba(15, 23, 42, 0.16);
+			padding: 14mm 15mm;
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+		}
+		.sheet::before {
+			content: "";
+			position: absolute;
+			inset: 7mm;
+			border: 3px solid #0f766e;
+			border-radius: 12px;
+			pointer-events: none;
+		}
+		.header { text-align: center; border-bottom: 2px solid #cbd5e1; padding-bottom: 10px; }
+		.header-brand { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 8px; }
+		.header-brand img { width: 56px; height: auto; }
+		.header-title-box { text-align: left; }
+		.header-title-box h2 { margin: 0; font-size: 1.38rem; font-weight: 900; color: #004b87; text-transform: uppercase; }
+		.header-title-box h3 { margin: 2px 0 0; font-size: 0.96rem; font-weight: 700; color: #334155; }
+		.badge-title {
+			display: inline-block;
+			background: #0f766e;
+			color: #ffffff;
+			padding: 6px 26px;
+			border-radius: 999px;
+			font-size: 0.95rem;
+			font-weight: 900;
+			letter-spacing: 1px;
+			text-transform: uppercase;
+		}
+		.hero {
+			background: #f0fdfa;
+			border: 2.5px solid #0f766e;
+			border-radius: 18px;
+			padding: 20px;
+			text-align: center;
+			margin: 14px 0;
+		}
+		.hero h4 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 900; color: #0f766e; }
+		.hero p { margin: 0 0 14px; font-size: 0.92rem; color: #334155; }
+		.qr-box {
+			display: inline-block;
+			background: #ffffff;
+			padding: 12px;
+			border-radius: 14px;
+			border: 2px solid #99f6e4;
+		}
+		.qr-box img { width: 290px; height: 290px; display: block; }
+		.url-pill {
+			margin-top: 12px;
+			display: inline-block;
+			background: #0f766e;
+			color: #ffffff;
+			font-weight: 800;
+			font-size: 0.8rem;
+			padding: 7px 14px;
+			border-radius: 10px;
+			word-break: break-all;
+		}
+		.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+		.step { border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px 10px; text-align: center; }
+		.num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #0f766e; color: #fff; font-weight: 900; margin-bottom: 5px; }
+		.step h5 { margin: 0 0 4px; font-size: 0.88rem; }
+		.step p { margin: 0; font-size: 0.76rem; color: #475569; }
+		.footer { border-top: 1.5px solid #cbd5e1; padding-top: 8px; text-align: center; font-size: 0.76rem; color: #64748b; }
+		@media print {
+			body { background: none; }
+			.toolbar { display: none !important; }
+			.page-container { padding: 0 !important; }
+			.sheet { box-shadow: none !important; width: 100% !important; min-height: 100vh !important; padding: 10mm 12mm !important; }
+			.sheet::before { inset: 4mm !important; }
+		}
+	</style>
+</head>
+<body>
+	<div class="toolbar">
+		<h1>UFPI · Cartaz A4 — Acesso Direto à Tela de Login Wi-Fi</h1>
+		<div style="display:flex; gap:10px;">
+			<a class="btn-print" style="background:#004b87;" href="cartaz_wifi_ufpi.html">Ver Cartaz Completo (2 QRs)</a>
+			<button class="btn-print" onclick="window.print()">Imprimir / Salvar PDF</button>
+		</div>
+	</div>
+	<div class="page-container">
+		<div class="sheet">
+			<div class="header">
+				<div class="header-brand">
+					<img src="assets/images/brasao_ufpi.png" alt="Brasão da UFPI">
+					<div class="header-title-box">
+						<h2>Universidade Federal do Piauí</h2>
+						<h3>Campus Amílcar Ferreira Sobral · CAFS / Floriano</h3>
+					</div>
+				</div>
+				<div class="badge-title">Autenticação Direta Wi-Fi Institucional</div>
+			</div>
+
+			<div class="hero">
+				<h4>Acesso Direto à Tela de Login</h4>
+				<p>Aponte a câmera do celular para autenticar diretamente na rede Wi-Fi da UFPI - CAFS:</p>
+				<div class="qr-box">
+					<img src="assets/images/qrcode_login_direto_ufpi.png" alt="QR Code Acesso Direto Login UFPI">
+				</div>
+				<div>
+					<span class="url-pill">https://login.ufpicafs.ufpi.br:6082/php/uid.php?vsys=1&amp;rule=0&amp;url=http://conecta.ufpi.br%2f</span>
+				</div>
+			</div>
+
+			<div class="steps">
+				<div class="step">
+					<div class="num">1</div>
+					<h5>Conecte ao Wi-Fi</h5>
+					<p>Conecte-se à rede <strong>CONECTA-UFPI</strong> ou <strong>UFPI-VISITANTE</strong>.</p>
+				</div>
+				<div class="step">
+					<div class="num">2</div>
+					<h5>Escaneie o QR Code</h5>
+					<p>Abre diretamente a tela oficial de autenticação da rede institucional.</p>
+				</div>
+				<div class="step">
+					<div class="num">3</div>
+					<h5>Autentique-se</h5>
+					<p>Digite seu <strong>Usuário</strong> e <strong>Senha</strong> do <strong>SIGAA / UFPI</strong>.</p>
+				</div>
+			</div>
+
+			<div class="footer">
+				Universidade Federal do Piauí · Campus Amílcar Ferreira Sobral (CAFS)<br>
+				BR-343, KM 3,5, Bairro Meladão, Floriano - PI · STI / Infraestrutura de Redes
+			</div>
+		</div>
+	</div>
+</body>
+</html>

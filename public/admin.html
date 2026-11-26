@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConectaCAFS — Gerenciador Dinâmico de Rotas</title>
+  <style>
+    :root { --bg:#0b1120; --surface:#111827; --surface2:#1e293b; --border:#263449; --text:#f1f5f9; --muted:#94a3b8; --primary:#2563eb; --ok:#10b981; --danger:#ef4444; }
+    [data-theme="light"] { --bg:#f1f5f9; --surface:#ffffff; --surface2:#f8fafc; --border:#cbd5e1; --text:#0f172a; --muted:#475569; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:1120px; margin:0 auto; padding:24px 18px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:18px; }
+    .row { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); }
+    input, select { width:100%; padding:10px; border-radius:8px; border:1px solid var(--border); background:var(--surface2); color:var(--text); }
+    .btn { padding:9px 14px; border-radius:8px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-weight:600; cursor:pointer; }
+    .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .btn-danger { background:var(--danger); border-color:var(--danger); color:#fff; }
+    .btn-google { width:100%; background:#fff; color:#111827; border:1px solid #cbd5e1; font-weight:700; padding:11px; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
+    th, td { text-align:left; padding:10px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:.78rem; text-transform:uppercase; }
+    .hidden { display:none !important; }
+    .badge { padding:3px 8px; border-radius:999px; font-size:.75rem; font-weight:700; background:rgba(37,99,235,.2); color:#60a5fa; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="row" style="margin-bottom:18px;">
+      <div>
+        <h1 style="margin:0; font-size:1.45rem;">ConectaCAFS — Gerenciador Dinâmico de Redirecionamentos</h1>
+        <div style="font-size:.85rem; color:var(--muted);">Roteamento institucional <code>/r/&lt;slug&gt;</code> • Google OAuth + OpenLDAP</div>
+      </div>
+      <div class="row">
+        <a href="/" class="btn" style="text-decoration:none;">Portal Wi-Fi</a>
+        <button id="theme-btn" class="btn" type="button">Tema</button>
+        <button id="logout-btn" class="btn btn-danger hidden" type="button">Sair</button>
+      </div>
+    </div>
+
+    <div id="auth-box" class="card" style="max-width:440px; margin:32px auto;">
+      <h2 style="margin-top:0;">Acesso Administrativo</h2>
+      <div id="auth-msg" style="color:#fbbf24; margin-bottom:10px; font-size:.88rem;"></div>
+      <button id="google-btn" class="btn btn-google" type="button">Entrar com Google Institucional</button>
+      <div style="text-align:center; color:var(--muted); font-size:.78rem; margin:12px 0;">Super Admin: joaquimborges@ufpi.edu.br — ou OpenLDAP abaixo</div>
+      <form id="ldap-form">
+        <input id="u" placeholder="Usuário OpenLDAP" required style="margin-bottom:8px;" />
+        <input id="p" type="password" placeholder="Senha" required style="margin-bottom:10px;" />
+        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar via OpenLDAP</button>
+      </form>
+    </div>
+
+    <div id="admin-box" class="hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">Nova Rota de Redirecionamento</h3>
+        <form id="create-form" class="grid">
+          <input name="slug" placeholder="slug (ex: eduroam)" required />
+          <input name="title" placeholder="Título" required />
+          <input name="target_url" placeholder="https://destino.ufpi.br" required />
+          <select name="http_status"><option value="302">302 Temporário</option><option value="301">301 Permanente</option></select>
+          <input name="description" placeholder="Descrição" />
+          <button class="btn btn-primary" type="submit">Criar Rota</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Rotas Ativas & Métricas de Acesso</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Rota</th><th>Título</th><th>Destino</th><th>Cliques</th><th>Ações</th></tr></thead>
+            <tbody id="routes-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    let token = localStorage.getItem("redirect_token") || "";
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    document.getElementById("theme-btn").onclick = () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", cur);
+    };
+    document.getElementById("google-btn").onclick = () => {
+      window.location.href = "/api/auth/oauth/google/start?client=web&redirect=1&intent=staff";
+    };
+    document.getElementById("logout-btn").onclick = () => {
+      token = ""; localStorage.removeItem("redirect_token"); location.reload();
+    };
+    async function api(url, opts = {}) {
+      const headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const r = await fetch(url, { ...opts, headers });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(typeof d.detail === "object" ? d.detail.message : (d.detail || r.statusText));
+      return d;
+    }
+    async function loadRoutes() {
+      const res = await api("/api/redirects?only_active=false");
+      document.getElementById("routes-tbody").innerHTML = (res.items || []).map((r) => `
+        <tr>
+          <td><a href="/r/${esc(r.slug)}" target="_blank" style="color:#60a5fa;">/r/${esc(r.slug)}</a></td>
+          <td>${esc(r.title)}</td>
+          <td style="max-width:300px; overflow:hidden; text-overflow:ellipsis;">${esc(r.target_url)}</td>
+          <td><span class="badge">${r.hits}</span></td>
+          <td><button class="btn btn-danger" onclick="window._del('${esc(r.slug)}')">Remover</button></td>
+        </tr>`).join("");
+    }
+    window._del = async (slug) => {
+      if (!confirm("Remover rota " + slug + "?")) return;
+      await api("/api/redirects/" + encodeURIComponent(slug), { method: "DELETE" });
+      loadRoutes();
+    };
+    function enter() {
+      document.getElementById("auth-box").classList.add("hidden");
+      document.getElementById("admin-box").classList.remove("hidden");
+      document.getElementById("logout-btn").classList.remove("hidden");
+      loadRoutes();
+    }
+    document.getElementById("ldap-form").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        const res = await api("/api/auth/login", { method: "POST", body: JSON.stringify({ username: document.getElementById("u").value, password: document.getElementById("p").value }) });
+        token = res.access_token; localStorage.setItem("redirect_token", token); enter();
+      } catch (err) { document.getElementById("auth-msg").textContent = err.message; }
+    };
+    document.getElementById("create-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = Object.fromEntries(new FormData(e.target).entries());
+      fd.http_status = Number(fd.http_status);
+      try { await api("/api/redirects", { method: "POST", body: JSON.stringify(fd) }); e.target.reset(); loadRoutes(); }
+      catch (err) { alert(err.message); }
+    };
+    (async () => {
+      const p = new URLSearchParams(location.search);
+      const code = p.get("code"), err = p.get("oauth_error"), msg = p.get("message");
+      if (code || err) history.replaceState({}, "", "/admin");
+      if (err) { document.getElementById("auth-msg").textContent = msg || err; return; }
+      if (code) {
+        try {
+          const res = await api("/api/auth/oauth/exchange", { method: "POST", body: JSON.stringify({ code }) });
+          token = res.access_token; localStorage.setItem("redirect_token", token); enter(); return;
+        } catch (e) { document.getElementById("auth-msg").textContent = e.message; return; }
+      }
+      if (token) enter();
+    })();
+  </script>
+</body>
+</html>
